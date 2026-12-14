@@ -11,6 +11,21 @@ migrate.
 
 - **Development tooling:** [Vite+](https://viteplus.dev/) - use tasks instead of `package.json` scripts
 
+### TypeScript configuration
+
+Split tsconfigs by [type environment](https://www.typescriptlang.org/docs/handbook/modules/guides/choosing-compiler-options.html#im-writing-an-app)
+(globals and module resolution), not directory.
+
+- **One environment:** use a single `tsconfig.json` at the package root.
+- **Multiple environments:** make the root `tsconfig.json` a [solution](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-9.html#support-for-solution-style-tsconfigjson-files)
+  with `"files": []` and `references` to `tsconfig/<env>.json` files. Give each
+  an explicit `"$schema": "https://www.schemastore.org/tsconfig"`.
+- **Tests:** use a separate `test.json` even when compiler options match.
+  Test imports can introduce globals. Verify the checker and editor accept a
+  test-only global in tests and reject it in production code.
+- **Monorepos:** keep `references` within the package. Resolve cross-package
+  imports through workspace dependencies and package exports.
+
 ### Cloudflare Workers
 
 Use these for new Workers projects. Keep an existing deployment setup unless
