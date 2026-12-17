@@ -93,14 +93,14 @@ the new revision.
 ## Base branch
 
 Before handoff, fetch and inspect target-branch changes; the watcher reports
-conflicts but not BEHIND status. Rebase if the branch is behind, conflicts, or new
-target commits overlap this PR's files. Use rebase, not merge commits. Push a
-rewritten published branch with `--force-with-lease`, then wait for checks and
-reviews on the updated revision. Pause if the push would overwrite another
-contributor's work.
+conflicts but not BEHIND status. If the branch is behind, conflicts, or new
+target commits overlap this PR's files, load
+[pr-refresh](../pr-refresh/SKILL.md) to check for drift, rebase, and push,
+skipping its retell step unless the user asked to retell.
 
-If an overlapping PR makes this one obsolete, stop monitoring, report it to the
-user, and ask before closing the PR.
+If `pr-refresh` lands on `Rework` or `Close`, stop monitoring, report it to the
+user, and ask before acting. Otherwise wait for checks and reviews on the
+updated revision.
 
 ## Readiness and handoff
 

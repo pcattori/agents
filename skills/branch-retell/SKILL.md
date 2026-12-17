@@ -5,8 +5,8 @@ description: Use when the user says 'retell' or asks to rewrite a branch's commi
 
 # Retell a branch
 
-Rewrite a branch's unpushed commits into a sequence a reviewer can follow, one
-change at a time, ending at exactly the same files.
+Rewrite a branch's commits into a sequence a reviewer can follow, one change at
+a time, ending at exactly the same files.
 
 ## Authority
 
@@ -14,8 +14,8 @@ The request authorizes you to replace the branch's unpushed commits with retold
 ones, under the same branch name. Plan the story yourself; don't ask the user to
 approve it.
 
-- **Never rewrite a pushed commit.** Once reviewers have seen a commit, it
-  stays. Retell only what comes after it.
+- **Don't rewrite pushed commits by default.** Once a human reviewer has seen a
+  commit, it stays. Rewrite pushed commits only when explicitly authorized.
 - **Never push.**
 
 ## Plan the story
@@ -63,9 +63,10 @@ it still makes sense in a squashed commit.
 
 ## Rewrite
 
-1. **Find the base.** If the branch has an upstream, the base is `@{upstream}`;
-   if the branch doesn't contain it, stop and report. Otherwise the base is the
-   merge base with the target branch.
+1. **Find the base.** Use the caller's base if given. Otherwise, if the branch
+   has an upstream and pushed commits stay fixed, use `@{upstream}` (stop and
+   report if the branch doesn't contain it); else use the merge base with the
+   target branch.
 2. **Work in a scratch worktree** on a detached HEAD at the base. Take each
    commit's changes from the original, or edit by hand where an intermediate
    state differs from it.
