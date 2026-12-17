@@ -43,14 +43,8 @@ supporting them halfway. In a project with a spec, record them as limits.
 ## Use fewer moving parts
 
 Fewer concepts, options, and moving parts make a change easier to review, test,
-and undo. Offer one way to do each thing. Wait for a second case to exist before
-generalizing for it.
-
-## Flag only unneeded complexity
-
-When reviewing someone else's work, report only complexity that the work
-doesn't need. For each finding, name the simpler alternative and what it gives
-up. Leave complexity that serves a stated requirement alone, and skip style.
+and undo. Offer one way to do each thing. Avoid small one-time-use helpers, and
+wait for a second case to exist before generalizing.
 
 ## Simplicity in code
 
@@ -61,6 +55,9 @@ duplication, or dependency checks).
 - **Subtract before you add:** remove dead code, redundant checks, and unused
   options first, then build on the smaller base.
 
+- **Skip overdefensive checks:** don't re-validate invariants already asserted
+  upstream, or guard paths that already produce acceptable errors downstream.
+
 - **Make the change easy, then make the easy change:** refactor the code a new
   requirement touches until the requirement fits as if it had been there from
   the start, then add it. Redesign, don't bolt it on. Carry the
@@ -69,11 +66,22 @@ duplication, or dependency checks).
 - **Leave unrelated code alone:** refactor freely where the requirement lands,
   but make no drive-by refactors, renames, or reformatting elsewhere.
 
-- **You aren't gonna need it (YAGNI):** add no guards, parsers, options, or
-  interfaces for cases that don't exist yet, like a plug-in interface with one
+- **You aren't gonna need it (YAGNI):** add no parsers, options, or interfaces
+  for cases that don't exist yet, like a plug-in interface with one
   implementation.
+
+- **Cut low-value tests:** drop tests that duplicate coverage or add
+  maintenance cost without meaningfully protecting behavior.
 
 - **Don't turn measures into targets (Goodhart's law):** complexity scores and
   reports of unused or duplicated code show where to look, not necessarily what
   to fix. Judge what they flag on its merits. Like test coverage, past the knee
   they cost more to lower than they gain.
+
+## Flag only unneeded complexity
+
+When reviewing a change, look for simplifications that result in net less code
+or fewer moving parts. For each finding, name the simpler alternative and what
+it gives up. Leave complexity that serves a stated requirement alone, and skip
+style. There may be nothing worth cutting; if so, say so instead of inventing
+churn.
