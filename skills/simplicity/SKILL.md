@@ -54,8 +54,9 @@ up. Leave complexity that serves a stated requirement alone, and skip style.
 
 ## Simplicity in code
 
-Before reading the code, load the `lang` skill and run the tools in the
-Simplifying section for its language.
+Before reading the code, run any static analysis tools available for its
+language that surface structural bloat (such as complexity, dead code,
+duplication, or dependency checks).
 
 - **Subtract before you add:** remove dead code, redundant checks, and unused
   options first, then build on the smaller base.

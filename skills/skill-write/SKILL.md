@@ -7,32 +7,35 @@ description: Author and organize agent skills. Use when creating, editing, split
 
 A skill is read by two audiences: the agent deciding whether to load it, and a
 human maintaining it. Write for both: an accurate trigger for the agent, and a
-body a person can scan without their eyes glazing over; load the
-`write-for-humans` skill to write it.
+body a person can scan without their eyes glazing over.
 
-## Concepts and workflows
+## Skill or reference
 
-Every skill is one of two kinds, and the kind decides how it's found, split,
-and written:
+Not everything an agent needs to know belongs in a skill:
 
-- **Concept:** what to know about a subject, like `lang` or `simplicity`. The
-  agent finds it when the subject comes up.
-- **Workflow:** how to do a piece of work, like `shape` or `consult`. The user
-  asks for it, or another workflow loads it by name.
+- **Skill:** a procedural workflow or tool-backed capability you invoke
+  directly, or that other workflows call, like `shape`, `simplicity`, or `spec`.
+- **Reference:** horizontal knowledge, preferences, style guides, or ambient
+  guardrails, such as identity, stack defaults, writing style, or org/project
+  wiki notes. Keep these as plain Markdown files indexed from `AGENTS.md`; if
+  you later want to invoke one directly, add a thin skill that points to the
+  reference.
 
 ## Naming and layout
 
 - **Group by prefix:** give related skills a shared prefix when there are several
   in one domain (`pr-`, `skill-`). Name each after the word you'd
   actually type to ask for it.
-- **Generic first, specific on top:** keep conventions specific to one host or
-  company, like GitLab quick actions for assigning reviewers, in their own skill
-  layered on a generic one like `pr-create`.
-- **Own skill or reference file:** a concept covers a whole subject, with a
-  reference file per part, like `lang`. A workflow gets its own skill when the
-  user asks for it or several workflows run it; otherwise it's a reference file
-  of the one workflow that runs it. Prefer keeping steps in SKILL.md, where
-  they're followed more reliably than in a reference file.
+- **Generic first, specific on top:** keep skills generic and portable. Layer
+  host- or company-specific conventions in a reference file indexed from
+  `AGENTS.md`, or in a thin skill when it's a runnable procedure layered on a
+  generic one like `pr-create`.
+- **Own skill or reference file:** give a workflow its own skill when the user
+  invokes it directly or several workflows run it; otherwise keep it as a
+  reference file inside the one skill that uses it. Put a skill's supporting
+  material in its `references/` directory (like `spec`), and prefer keeping
+  steps in `SKILL.md`, where they're followed more reliably than in a reference
+  file.
 - **Files:** follow the [Agent Skills spec](https://agentskills.io/specification):
   `<name>/SKILL.md`, plus `references/` for docs the agent reads, `assets/` for
   templates and other files it uses in output, and `scripts/` for code it runs.
@@ -42,16 +45,13 @@ and written:
 
 ## Description
 
-List the distinct cases that should load the skill:
-`Use when <case>, <case>, or <case>.` Give each case once; synonyms for the same
-case add load without adding reach. Don't summarize the body.
+Open with what the skill does, then list the distinct cases that should load
+it: `Use when <case>, <case>, or <case>.` Give each case once; synonyms for the
+same case add load without adding reach. Don't summarize the body.
 
-- **Workflow:** the cases are what the user asks for, in the words they say or
-  type, like `Use when the user says 'shape'…`. Other workflows
-  [load it by name](#loading-other-skills), not by matching its description.
-- **Concept:** the cases are the moments its subject comes up, like "writing or
-  reviewing code". Open with the subject when the moments don't say what the
-  skill holds, as in `Language tooling and conventions. Use when …`.
+Name triggers in the words the user says or types, like `Use when the user says
+'shape'…`, plus any activity moments where it applies on its own. Other skills
+[load it by name](#loading-other-skills), not by matching its description.
 
 ## Body
 
@@ -78,9 +78,8 @@ the reasons behind choices, and gotchas the docs don't mention.
 
 Point to another skill by name and purpose, as in "load the `spec` skill to
 record it". It works wherever the skills are installed, and costs nothing until
-it's followed. When only one part of a concept is needed, name the section too,
-as in "load the `lang` skill and use the Simplifying section for the code's
-language".
+it's followed. When only one part of a skill is needed, name the section too,
+as in "load the `spec` skill and follow its Behavior informs tests section".
 
 ## Verify
 

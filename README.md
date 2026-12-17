@@ -1,14 +1,22 @@
-# Skills
+# Agents
+
+Personal agent skills, reference docs, and global instructions.
+
+```text
+.
+├── AGENTS.md             # global instructions: reference index and skill settings
+├── skills/<name>/        # portable workflows
+└── references/<name>.md  # preferences, conventions, and context, read on demand
+```
+
+## Skills
 
 | Skill                                          | Adapted from                                                                                                      | What it does                                                    |
 | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
 | [`align`](skills/align/)                       | [`mattpocock/grilling`](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling)              | Runs a decision interview for a plan, design, or idea           |
 | [`branch-retell`](skills/branch-retell/)       |                                                                                                                   | Rewrites a branch's commits into a history reviewers can follow |
 | [`consult`](skills/consult/)                   | [`tstack/council`](https://github.com/t3dotgg/tstack/tree/main/skills/council)                                    | Gets independent review from other models                       |
-| [`lang`](skills/lang/)                         |                                                                                                                   | Language defaults, testing conventions, and simplifying tools   |
 | [`make-it-so`](skills/make-it-so/)             |                                                                                                                   | Builds shaped work on its own, from pitch to a reviewed branch  |
-| [`me`](skills/me/)                             |                                                                                                                   | Personal information, such as my identity and online profiles   |
-| [`pr-comments`](skills/pr-comments/)           | [`tstack/leaving-pr-comments`](https://github.com/t3dotgg/tstack/tree/main/skills/leaving-pr-comments)            | Writes and signs PR comments posted on your behalf              |
 | [`pr-create`](skills/pr-create/)               | [`tstack/file-pr`](https://github.com/t3dotgg/tstack/tree/main/skills/file-pr)                                    | Opens PRs and writes their titles and descriptions              |
 | [`pr-full`](skills/pr-full/)                   | [`tstack/full-stop`](https://github.com/t3dotgg/tstack/tree/main/skills/full-stop)                                | Owns a change from implementation through a merge-ready PR      |
 | [`pr-proof`](skills/pr-proof/)                 |                                                                                                                   | Proves a change works and reports the evidence                  |
@@ -22,7 +30,19 @@
 | [`skill-write`](skills/skill-write/)           |                                                                                                                   | Authors and organizes agent skills                              |
 | [`spec`](skills/spec/)                         | [`mattpocock/domain-modeling`](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling) | Defines domain language and behavioral contracts                |
 | [`teach`](skills/teach/)                       |                                                                                                                   | Teaches a topic or unfamiliar work from first principles        |
-| [`write-for-humans`](skills/write-for-humans/) |                                                                                                                   | Writes Markdown that people can scan                            |
+
+## References
+
+Preferences, conventions, and context indexed from [`AGENTS.md`](AGENTS.md)
+rather than packaged as skills.
+
+| Reference                                               | Adapted from                                                                                           | What it covers                                               |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| [`me.md`](references/me.md)                             |                                                                                                        | Personal identity and online profiles                        |
+| [`typescript.md`](references/typescript.md)             |                                                                                                        | TypeScript and JavaScript defaults, testing, and simplifying |
+| [`html.md`](references/html.md)                         |                                                                                                        | Default libraries for HTML documents and interactive visuals |
+| [`write-for-humans.md`](references/write-for-humans.md) |                                                                                                        | Writing Markdown that people can scan                        |
+| [`pr-comments.md`](references/pr-comments.md)           | [`tstack/leaving-pr-comments`](https://github.com/t3dotgg/tstack/tree/main/skills/leaving-pr-comments) | Writing and signing PR comments posted on your behalf        |
 
 ## Settings
 

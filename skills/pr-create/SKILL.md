@@ -38,8 +38,7 @@ Try the host's CLI throughout the workflow:
 
 ### Description
 
-Write a description reviewers can scan, following
-[write-for-humans](../write-for-humans/SKILL.md).
+Write a description reviewers can scan.
 
 - **Lead with the problem, then the solution.** Open with a simple explanation of
   the problem based on the user's original prompt, then briefly explain the

@@ -59,11 +59,9 @@ If watching a GitHub PR stops because it cannot be read, consult
 
 ## Reviews and fixes
 
-**Comments and resolution:** Use
-[pr-comments](../pr-comments/SKILL.md) for every comment posted on
-the user's behalf. This request authorizes replies with written reasons, and
-resolution of threads whose concerns are actually addressed and verified. A
-declined finding is not automatically an addressed concern.
+**Comments and resolution:** This request authorizes replies with written
+reasons, and resolution of threads whose concerns are actually addressed and
+verified. A declined finding is not automatically an addressed concern.
 
 **Assess findings:** Verify every bot finding against the source before changing
 code. Fix real findings and CI failures, distinguish repository failures from
