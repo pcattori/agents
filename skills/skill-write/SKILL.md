@@ -13,22 +13,13 @@ body a person can scan without their eyes glazing over.
 
 Not everything an agent needs to know belongs in a skill:
 
-- **Skill:** a portable workflow or craft you invoke or share across people,
-  like `shape`, `simplicity`, or `write-for-humans`.
-- **Reference:** personal preferences, identity, or org/project wiki notes,
-  such as stack defaults, team architecture, or host-specific conventions. Keep
-  these as plain Markdown files indexed from `AGENTS.md` rather than turning
-  them into skills.
-
-## Concepts and workflows
-
-Every skill is one of two kinds, and the kind decides how it's found, split,
-and written:
-
-- **Concept:** portable craft or principles about a subject, like `simplicity`
-  or `write-for-humans`. The agent finds it when the subject comes up.
-- **Workflow:** how to do a piece of work, like `shape` or `consult`. The user
-  asks for it, or another workflow loads it by name.
+- **Skill:** a procedural workflow or tool-backed capability you invoke
+  directly, or that other workflows call, like `shape`, `simplicity`, or `spec`.
+- **Reference:** horizontal knowledge, preferences, style guides, or ambient
+  guardrails, such as identity, stack defaults, writing style, or org/project
+  wiki notes. Keep these as plain Markdown files indexed from `AGENTS.md`; if
+  you later want to invoke one directly, add a thin skill that points to the
+  reference.
 
 ## Naming and layout
 
@@ -39,11 +30,12 @@ and written:
   host- or company-specific conventions in a reference file indexed from
   `AGENTS.md`, or in a thin skill when it's a runnable procedure layered on a
   generic one like `pr-create`.
-- **Own skill or reference file:** a concept covers a whole subject, with a
-  reference file per part, like `spec`. A workflow gets its own skill when the
-  user asks for it or several workflows run it; otherwise it's a reference file
-  of the one workflow that runs it. Prefer keeping steps in SKILL.md, where
-  they're followed more reliably than in a reference file.
+- **Own skill or reference file:** give a workflow its own skill when the user
+  invokes it directly or several workflows run it; otherwise keep it as a
+  reference file inside the one skill that uses it. Put a skill's supporting
+  material in its `references/` directory (like `spec`), and prefer keeping
+  steps in `SKILL.md`, where they're followed more reliably than in a reference
+  file.
 - **Files:** follow the [Agent Skills spec](https://agentskills.io/specification):
   `<name>/SKILL.md`, plus `references/` for docs the agent reads, `assets/` for
   templates and other files it uses in output, and `scripts/` for code it runs.
@@ -53,16 +45,13 @@ and written:
 
 ## Description
 
-List the distinct cases that should load the skill:
-`Use when <case>, <case>, or <case>.` Give each case once; synonyms for the same
-case add load without adding reach. Don't summarize the body.
+Open with what the skill does, then list the distinct cases that should load
+it: `Use when <case>, <case>, or <case>.` Give each case once; synonyms for the
+same case add load without adding reach. Don't summarize the body.
 
-- **Workflow:** the cases are what the user asks for, in the words they say or
-  type, like `Use when the user says 'shape'…`. Other workflows
-  [load it by name](#loading-other-skills), not by matching its description.
-- **Concept:** the cases are the moments its subject comes up, like "writing or
-  revising docs". Open with the subject when the moments don't say what the
-  skill holds, as in `Attribution and content for PR comments…. Use when …`.
+Name triggers in the words the user says or types, like `Use when the user says
+'shape'…`, plus any activity moments where it applies on its own. Other skills
+[load it by name](#loading-other-skills), not by matching its description.
 
 ## Body
 
