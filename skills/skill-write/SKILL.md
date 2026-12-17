@@ -7,8 +7,7 @@ description: Author and organize agent skills. Use when creating, editing, split
 
 A skill is read by two audiences: the agent deciding whether to load it, and a
 human maintaining it. Write for both: an accurate trigger for the agent, and a
-body a person can scan without their eyes glazing over; load the
-`write-for-humans` skill to write it.
+body a person can scan without their eyes glazing over.
 
 ## Skill or reference
 
