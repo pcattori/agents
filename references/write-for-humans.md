@@ -1,8 +1,3 @@
----
-name: write-for-humans
-description: Write Markdown that people can scan. Use when writing or revising docs, READMEs, PR descriptions, or skills.
----
-
 # Write for humans
 
 Readers scan for the part they need. Make it easy to find, and make every line

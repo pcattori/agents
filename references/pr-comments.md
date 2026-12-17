@@ -1,8 +1,3 @@
----
-name: pr-comments
-description: Attribution and content for PR comments posted on the user's behalf. Use when posting PR comments, inline reviews, or replies.
----
-
 # Leaving PR comments
 
 Prefix every agent-authored comment with this portable Markdown blockquote:
